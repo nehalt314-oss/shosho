@@ -1,171 +1,178 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shosho Quiz 🎀</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shosho Quiz 🎀</title>
 
-<style>
-* {
-  box-sizing: border-box;
-}
+  <style>
+    * {
+      box-sizing: border-box;
+    }
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg, #250d28, #70264f, #d36b9e);
-  color: white;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 18px;
-}
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #250d28, #70264f, #d36b9e);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+    }
 
-.screen {
-  display: none;
-  width: 100%;
-  max-width: 480px;
-  text-align: center;
-  background: rgba(255,255,255,0.12);
-  border: 1px solid rgba(255,255,255,0.25);
-  border-radius: 25px;
-  padding: 25px 20px;
-  box-shadow: 0 10px 35px rgba(0,0,0,0.25);
-  animation: appear .4s ease;
-}
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 25px;
+      padding: 25px 20px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+      animation: appear 0.4s ease;
+    }
 
-.screen.active {
-  display: block;
-}
+    .screen.active {
+      display: block;
+    }
 
-@keyframes appear {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-h1 {
-  color: #ffd6e9;
-  font-size: 27px;
-}
+    h1 {
+      color: #ffd6e9;
+      font-size: 27px;
+      margin-top: 8px;
+    }
 
-p {
-  line-height: 1.8;
-}
+    h2 {
+      font-size: 20px;
+      line-height: 1.6;
+      margin: 15px 0;
+    }
 
-img {
-  width: 100%;
-  max-height: 350px;
-  object-fit: cover;
-  border-radius: 18px;
-  margin: 12px 0;
-}
+    p {
+      line-height: 1.8;
+    }
 
-button {
-  width: 100%;
-  border: none;
-  border-radius: 15px;
-  padding: 15px;
-  margin-top: 12px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-  background: #ffd6e9;
-  color: #54203f;
-  transition: .2s;
-}
+    img {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 18px;
+      margin: 12px 0;
+      display: block;
+    }
 
-button:active {
-  transform: scale(.97);
-}
+    button {
+      width: 100%;
+      border: none;
+      border-radius: 15px;
+      padding: 15px;
+      margin-top: 12px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      background: #ffd6e9;
+      color: #54203f;
+      transition: 0.2s;
+    }
 
-.answer {
-  background: #fff0f6;
-  color: #612344;
-}
+    button:active {
+      transform: scale(0.97);
+    }
 
-#feedback {
-  min-height: 35px;
-  font-size: 20px;
-  font-weight: bold;
-  color: #ffd6e9;
-  margin-top: 12px;
-}
+    .answer {
+      background: #fff0f6;
+      color: #612344;
+    }
 
-#progress {
-  color: #ffe1ef;
-  font-size: 15px;
-}
+    #feedback {
+      min-height: 35px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #ffd6e9;
+      margin-top: 12px;
+    }
 
-video {
-  width: 100%;
-  border-radius: 18px;
-  margin-top: 15px;
-}
+    #progress {
+      color: #ffe1ef;
+      font-size: 15px;
+    }
 
-.final-message {
-  text-align: right;
-  white-space: pre-line;
-  line-height: 2;
-  font-size: 16px;
-}
+    video {
+      width: 100%;
+      border-radius: 18px;
+      margin-top: 15px;
+      background: #1a081d;
+    }
 
-.signature {
-  color: #ffd6e9;
-  font-size: 22px;
-  font-weight: bold;
-  text-align: center;
-  margin-top: 25px;
-}
-</style>
+    .final-message {
+      text-align: right;
+      white-space: pre-line;
+      line-height: 2;
+      font-size: 16px;
+    }
+
+    .signature {
+      color: #ffd6e9;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      margin-top: 25px;
+    }
+  </style>
 </head>
 
 <body>
 
-<!-- صفحة البداية -->
-<section id="start" class="screen active">
-  <img src="1796318022826.jpg" alt="صورة البداية">
-  <h1>Shosho Quiz 🎀</h1>
-  <p>جاهز تبدأ التحدي؟ 💗</p>
-  <button onclick="showIntro()">يلا نبدأ</button>
-</section>
+  <!-- صفحة البداية -->
+  <section id="start" class="screen active">
+    <img src="1796318022826.jpg" alt="صورة البداية" onerror="this.style.display='none'">
+    <h1>Shosho Quiz 🎀</h1>
+    <p>جاهز تبدأ التحدي؟ 💗</p>
+    <button onclick="showIntro()">يلا نبدأ</button>
+  </section>
 
-<!-- صفحة المقدمة -->
-<section id="intro" class="screen">
-  <img src="IMG-20261203-WA0061.jpg" alt="صورة المقدمة">
-  <h1>Shosho Quiz 💗</h1>
-  <p>جاوب على الأسئلة ووريني تعرف شوشو قد إيه 🥰</p>
-  <button onclick="begin()">ابدأ الأسئلة</button>
-</section>
+  <!-- صفحة المقدمة -->
+  <section id="intro" class="screen">
+    <img src="IMG-20261203-WA0061.jpg" alt="صورة المقدمة" onerror="this.style.display='none'">
+    <h1>Shosho Quiz 💗</h1>
+    <p>جاوب على الأسئلة ووريني تعرف شوشو قد إيه 🥰</p>
+    <button onclick="begin()">ابدأ الأسئلة</button>
+  </section>
 
-<!-- صفحة الأسئلة -->
-<section id="quiz" class="screen">
-  <h1>Quick Quiz for 7amody</h1>
-  <p>جاوب صح عشان تعرف تعدي</p>
-  <p id="progress"></p>
-  <h2 id="question"></h2>
-  <div id="answers"></div>
-  <div id="feedback"></div>
-</section>
+  <!-- صفحة الأسئلة -->
+  <section id="quiz" class="screen">
+    <h1>Quick Quiz for 7amody</h1>
+    <p>جاوب صح عشان تعرف تعدي</p>
+    <p id="progress"></p>
+    <h2 id="question" translate="no"></h2>
+    <div id="answers"></div>
+    <div id="feedback"></div>
+  </section>
 
-<!-- صفحة الفيديو -->
-<section id="videoScreen" class="screen">
-  <h1>وصلت لآخر مرحلة 💗</h1>
-  <p>اتفرج على الفيديو وبعدين كمّل 🥰</p>
-  <video id="finalVideo" controls playsinline>
-    <source src="VID-20261203-WA0063.mp4" type="video/mp4">
-    المتصفح لا يدعم تشغيل الفيديو.
-  </video>
-  <button onclick="showFinal()">كمّل 💗</button>
-</section>
+  <!-- صفحة الفيديو -->
+  <section id="videoScreen" class="screen">
+    <h1>وصلت لآخر مرحلة 💗</h1>
+    <p>اتفرج على الفيديو وبعدين كمّل 🥰</p>
+    <video id="finalVideo" controls playsinline preload="metadata">
+      <source src="VID-20261203-WA0063.mp4" type="video/mp4">
+      المتصفح لا يدعم تشغيل الفيديو.
+    </video>
+    <button onclick="showFinal()">كمّل 💗</button>
+  </section>
 
-<!-- صفحة الرسالة الأخيرة -->
-<section id="finalScreen" class="screen">
-  <h1>رسالة ليك يا حبيبي 💓</h1>
+  <!-- صفحة الرسالة الأخيرة -->
+  <section id="finalScreen" class="screen">
+    <h1>رسالة ليك يا حبيبي 💓</h1>
 
-  <div class="final-message">
-محمد حبيبي …..💓
+    <div class="final-message">محمد حبيبي …..💓
 أنا ساعات بقعد أفكر ف نعمة وجودك في حياتي بالنسبالي واكتشفت إني محظوظه جداً بيك وأكتر إنسانه محظوظه بأكتر إنسان حنين وجدع وسند وضهر يعرف يحتوي ويهون عليا كل الايام
 
 يمكن حياتنا مش سهله ومرينا بحاجات كتير صعبه عشان نوصل لهنا بس عدينا بكل دا سوا ولسه هنعدي كل حاجه سوا ومرينا بحاجات وأيام كتير حلوه وكل مره بعرف ان ال بينا يستاهل نتمسك بيه
@@ -184,117 +191,118 @@ video {
 
 إن شاءالله نيجي نقرأ الكلام دا تاني واحنا في بيتنا سوا
 
-بحبك أوي وهفضل أحبك من كل قلبي العمر كله ….💓
-  </div>
+بحبك أوي وهفضل أحبك من كل قلبي العمر كله ….💓</div>
 
-  <div class="signature">
-    Your girl<br>
-    Shosho🥰🎀
-  </div>
-</section>
+    <div class="signature">
+      Your girl<br>
+      Shosho🥰🎀
+    </div>
+  </section>
 
-<script>
-const questions = [
-  {
-    question: "بتحب ايه اكتر",
-    options: [
-      "البلايستين",
-      "الممبار",
-      "انا"
-    ],
-    correct: 2
-  },
-  {
-    question: "لو جيت ف يوم بعد منتجوز وقولتلك مش قادره اطبخ … هتعمل ايه ؟",
-    options: [
-      "هتقولي انا جعان قومي اعمليلي أي حاجه",
-      "هتقولي ارتاحي يا حبيبتي وانا هجيب لينا أكل جاهز",
-      "هتروح تاكل عند ماما وتسيبني"
-    ],
-    correct: 1
-  },
-  {
-    question: "بتحب تسافر مع مين أكتر",
-    options: [
-      "مع صحابك",
-      "لوحدك",
-      "معايا"
-    ],
-    correct: 2
-  }
-];
+  <script>
+    const questions = [
+      {
+        question: "بتحب ايه اكتر",
+        options: [
+          "البلايستين",
+          "الممبار",
+          "انا"
+        ],
+        correct: 2
+      },
+      {
+        question: "لو جيت ف يوم بعد منتجوز وقولتلك مش قادره اطبخ … هتعمل ايه ؟",
+        options: [
+          "هتقولي انا جعان قومي اعمليلي أي حاجه",
+          "هتقولي ارتاحي يا حبيبتي وانا هجيب لينا أكل جاهز",
+          "هتروح تاكل عند ماما وتسيبني"
+        ],
+        correct: 1
+      },
+      {
+        question: "بتحب تسافر مع مين أكتر",
+        options: [
+          "مع صحابك",
+          "لوحدك",
+          "معايا"
+        ],
+        correct: 2
+      }
+    ];
 
-let current = 0;
+    let current = 0;
 
-function showScreen(id) {
-  document.querySelectorAll(".screen").forEach(screen => {
-    screen.classList.remove("active");
-  });
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+      });
 
-  document.getElementById(id).classList.add("active");
-}
-
-function showIntro() {
-  showScreen("intro");
-}
-
-function begin() {
-  current = 0;
-  showScreen("quiz");
-  showQuestion();
-}
-
-function showQuestion() {
-  const q = questions[current];
-
-  document.getElementById("progress").textContent =
-    "السؤال " + (current + 1) + " من " + questions.length;
-
-  document.getElementById("question").textContent = q.question;
-  document.getElementById("feedback").textContent = "";
-
-  const answersDiv = document.getElementById("answers");
-  answersDiv.innerHTML = "";
-
-  q.options.forEach((option, index) => {
-    const button = document.createElement("button");
-    button.className = "answer";
-    button.textContent = option;
-    button.onclick = () => answer(index);
-    answersDiv.appendChild(button);
-  });
-}
-
-function answer(index) {
-  const q = questions[current];
-
-  if (index === q.correct) {
-    current++;
-
-    if (current < questions.length) {
-      showQuestion();
-    } else {
-      showVideo();
+      document.getElementById(id).classList.add("active");
     }
-  } else {
-    document.getElementById("feedback").textContent = "😡 والله";
-  }
-}
 
-function showVideo() {
-  showScreen("videoScreen");
+    function showIntro() {
+      showScreen("intro");
+    }
 
-  const video = document.getElementById("finalVideo");
-  video.currentTime = 0;
-}
+    function begin() {
+      current = 0;
+      showScreen("quiz");
+      showQuestion();
+    }
 
-function showFinal() {
-  const video = document.getElementById("finalVideo");
-  video.pause();
-  showScreen("finalScreen");
-}
-</script>
+    function showQuestion() {
+      const q = questions[current];
+
+      document.getElementById("progress").textContent =
+        "السؤال " + (current + 1) + " من " + questions.length;
+
+      document.getElementById("question").textContent = q.question;
+      document.getElementById("feedback").textContent = "";
+
+      const answersDiv = document.getElementById("answers");
+      answersDiv.innerHTML = "";
+
+      q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.className = "answer";
+        button.setAttribute("translate", "no");
+        button.textContent = option;
+        button.onclick = () => answer(index);
+        answersDiv.appendChild(button);
+      });
+    }
+
+    function answer(index) {
+      const q = questions[current];
+
+      if (index === q.correct) {
+        current++;
+
+        if (current < questions.length) {
+          showQuestion();
+        } else {
+          showVideo();
+        }
+      } else {
+        document.getElementById("feedback").textContent = "😡 والله";
+      }
+    }
+
+    function showVideo() {
+      showScreen("videoScreen");
+
+      const video = document.getElementById("finalVideo");
+      video.currentTime = 0;
+    }
+
+    function showFinal() {
+      const video = document.getElementById("finalVideo");
+      video.pause();
+      showScreen("finalScreen");
+    }
+  </script>
 
 </body>
 </html>
+
 
